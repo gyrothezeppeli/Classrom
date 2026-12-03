@@ -1,0 +1,4 @@
+ALTER TABLE "EmailVerificationToken"
+ALTER COLUMN "tokenHash" DROP NOT NULL,
+ADD COLUMN "codeHash" TEXT,
+ADD COLUMN "attempts" INTEGER NOT NULL DEFAULT 0;
