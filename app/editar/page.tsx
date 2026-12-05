@@ -48,7 +48,78 @@ import { useEditTasks } from '@/components/editar/useEditTasks';
 import { PALETTE, SECCIONES_DISPONIBLES, TIPOS_CONTENIDO } from '@/lib/editar/constants';
 
 const EditTasksPage: React.FC = () => {
-  const { session, status, router, docenteInfo, cargandoDocente, nivelSeleccionado, gradoSeleccionado, setGradoSeleccionado, seccionesSeleccionadas, setSeccionesSeleccionadas, tipoContenido, setTipoContenido, materia, setMateria, cargandoPlanes, contenido, setContenido, estudiantes, cargandoEstudiantes, busquedaEstudiante, setBusquedaEstudiante, filtroEstudianteNivel, setFiltroEstudianteNivel, filtroEstudianteGrado, setFiltroEstudianteGrado, filtroEstudianteSeccion, setFiltroEstudianteSeccion, mostrarGestorPlan, setMostrarGestorPlan, modoEdicionPlan, setModoEdicionPlan, setPlanEditandoId, vistaPreviaPlan, setVistaPreviaPlan, confirmacion, setConfirmacion, isMobile, planActual, setPlanActual, planSeccionesSeleccionadas, setPlanSeccionesSeleccionadas, errorPlanes, niveles, gradosPorNivel, gradosActuales, materiasDisponibles, seccionesActuales, cargarPlanes, estudiantesFiltrados, limpiarFiltrosEstudiantes, planesFiltrados, handleNivelChange, toggleSeccion, seleccionarTodasLasSecciones, limpiarSecciones, handlePublicar, agregarFila, eliminarFila, actualizarFila, agregarCriterio, actualizarCriterio, eliminarCriterio, guardarPlan, editarPlan, verPlan, cerrarVistaPrevia, nuevoPlan, eliminarPlan, exportarAPDF } = useEditTasks();
+  const {
+    session,
+    status,
+    router,
+    docenteInfo,
+    cargandoDocente,
+    nivelSeleccionado,
+    gradoSeleccionado,
+    setGradoSeleccionado,
+    seccionesSeleccionadas,
+    setSeccionesSeleccionadas,
+    tipoContenido,
+    setTipoContenido,
+    materia,
+    setMateria,
+    cargandoPlanes,
+    contenido,
+    setContenido,
+    estudiantes,
+    cargandoEstudiantes,
+    busquedaEstudiante,
+    setBusquedaEstudiante,
+    filtroEstudianteNivel,
+    setFiltroEstudianteNivel,
+    filtroEstudianteGrado,
+    setFiltroEstudianteGrado,
+    filtroEstudianteSeccion,
+    setFiltroEstudianteSeccion,
+    mostrarGestorPlan,
+    setMostrarGestorPlan,
+    modoEdicionPlan,
+    setModoEdicionPlan,
+    setPlanEditandoId,
+    vistaPreviaPlan,
+    setVistaPreviaPlan,
+    confirmacion,
+    setConfirmacion,
+    isMobile,
+    planActual,
+    setPlanActual,
+    planSeccionesSeleccionadas,
+    setPlanSeccionesSeleccionadas,
+    errorPlanes,
+    niveles,
+    gradosPorNivel,
+    gradosActuales,
+    materiasDisponibles,
+    seccionesActuales,
+    cargarPlanes,
+    estudiantesFiltrados,
+    limpiarFiltrosEstudiantes,
+    planesFiltrados,
+    handleNivelChange,
+    toggleSeccion,
+    seleccionarTodasLasSecciones,
+    limpiarSecciones,
+    handlePublicar,
+    agregarFila,
+    eliminarFila,
+    actualizarFila,
+    agregarCriterio,
+    actualizarCriterio,
+    eliminarCriterio,
+    guardarPlan,
+    editarPlan,
+    verPlan,
+    cerrarVistaPrevia,
+    nuevoPlan,
+    eliminarPlan,
+    exportarAPDF,
+  } = useEditTasks();
+
   const renderCamposEspecificos = () => {
     switch (tipoContenido) {
       case 'tarea':
@@ -367,7 +438,7 @@ const EditTasksPage: React.FC = () => {
               onClick={() => eliminarPlan(vistaPreviaPlan.id)}
               className="border-blue-500/50 text-blue-400 hover:bg-blue-500/10"
             >
-             <Trash2 className="mr-2 h-4 w-4" /> Eliminar
+              <Trash2 className="mr-2 h-4 w-4" /> Eliminar
             </Button>
           </div>
         </CardContent>
@@ -386,17 +457,17 @@ const EditTasksPage: React.FC = () => {
             {modoEdicionPlan ? "Editar Plan de Evaluación" : "Nuevo Plan de Evaluación"}
           </CardTitle>
           <Button
-  variant="outline"
-  onClick={() => {
-    setMostrarGestorPlan(false);
-    setModoEdicionPlan(false);
-    setPlanEditandoId(null);
-    setPlanSeccionesSeleccionadas([]);
-  }}
-  className="border-blue-500/50 text-blue-400 hover:bg-blue-500/10"
->
-  <X className="mr-2 h-4 w-4" /> Cerrar Editor
-</Button>
+            variant="outline"
+            onClick={() => {
+              setMostrarGestorPlan(false);
+              setModoEdicionPlan(false);
+              setPlanEditandoId(null);
+              setPlanSeccionesSeleccionadas([]);
+            }}
+            className="border-blue-500/50 text-blue-400 hover:bg-blue-500/10"
+          >
+            <X className="mr-2 h-4 w-4" /> Cerrar Editor
+          </Button>
         </CardHeader>
 
         <CardContent className="space-y-6">
@@ -465,8 +536,8 @@ const EditTasksPage: React.FC = () => {
               {renderSelectorSecciones(
                 planSeccionesSeleccionadas,
                 (s) => {
-                  setPlanSeccionesSeleccionadas(prev =>
-                    prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]
+                  setPlanSeccionesSeleccionadas((prev) =>
+                    prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]
                   );
                 },
                 () => setPlanSeccionesSeleccionadas([...seccionesActuales]),
@@ -795,7 +866,7 @@ const EditTasksPage: React.FC = () => {
                     >
                       <Pencil className="mr-2 h-4 w-4" /> Editar
                     </Button>
-                      <Button
+                    <Button
                       variant="outline"
                       size="sm"
                       onClick={() => eliminarPlan(plan.id)}
@@ -811,10 +882,10 @@ const EditTasksPage: React.FC = () => {
         )}
 
         <div className="mt-4 p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
-  <p className="text-xs text-blue-400 leading-relaxed m-0">
-    <strong>Nota:</strong> Solo puedes ver, editar y eliminar los planes que tú has creado.
-  </p>
-</div>
+          <p className="text-xs text-blue-400 leading-relaxed m-0">
+            <strong>Nota:</strong> Solo puedes ver, editar y eliminar los planes que tú has creado.
+          </p>
+        </div>
       </CardContent>
     </Card>
   );
@@ -822,7 +893,7 @@ const EditTasksPage: React.FC = () => {
   // ============ LISTA DE ESTUDIANTES ============
   const renderListaEstudiantes = () => {
     return (
-      <Card className="bg-white/5 backdrop-blur-xl border-white/10 shadow-2xl">
+      <Card className="min-w-0 w-full overflow-hidden bg-white/5 backdrop-blur-xl border-white/10 shadow-2xl">
         <CardHeader className="flex flex-row items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <Button
@@ -953,14 +1024,14 @@ const EditTasksPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="rounded-xl border border-white/5 overflow-auto">
-              <Table>
+            <div className="w-full rounded-xl border border-white/5 overflow-x-auto">
+              <Table className="min-w-[800px] w-full">
                 <TableHeader>
                   <TableRow className="bg-black/20 hover:bg-black/20">
                     {['Cédula', 'Nombres', 'Apellidos', 'Nivel', 'Grado', 'Sección', 'Teléfono', 'Correo'].map((h) => (
                       <TableHead
                         key={h}
-                        className="text-emerald-400 font-bold text-xs uppercase"
+                        className="text-emerald-400 font-bold text-xs uppercase whitespace-nowrap"
                       >
                         {h}
                       </TableHead>
@@ -970,26 +1041,26 @@ const EditTasksPage: React.FC = () => {
                 <TableBody>
                   {estudiantesFiltrados.map((e) => (
                     <TableRow key={e.id} className="border-white/5 hover:bg-white/5">
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <span className="font-mono font-semibold text-emerald-400">
                           {e.cedulaIdentidad}
                         </span>
                       </TableCell>
-                      <TableCell className="text-white">{e.nombres}</TableCell>
-                      <TableCell className="text-white">{e.apellidos}</TableCell>
-                      <TableCell className="text-gray-400 text-sm">
+                      <TableCell className="text-white whitespace-nowrap">{e.nombres}</TableCell>
+                      <TableCell className="text-white whitespace-nowrap">{e.apellidos}</TableCell>
+                      <TableCell className="text-gray-400 text-sm whitespace-nowrap">
                         {niveles.find((n) => n.id === e.nivel)?.nombre || e.nivel}
                       </TableCell>
-                      <TableCell className="text-white">{e.grado}</TableCell>
-                      <TableCell>
+                      <TableCell className="text-white whitespace-nowrap">{e.grado}</TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                           {e.seccion}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-white">
+                      <TableCell className="text-white whitespace-nowrap">
                         {e.numeroTelefonoCelular || '-'}
                       </TableCell>
-                      <TableCell className="text-gray-400 text-sm">
+                      <TableCell className="text-gray-400 text-sm whitespace-nowrap">
                         {e.correoElectronico || '-'}
                       </TableCell>
                     </TableRow>
@@ -1038,11 +1109,11 @@ const EditTasksPage: React.FC = () => {
     >
       <div
         className="fixed inset-0 bg-cover bg-center z-0 pointer-events-none"
-        style={{ backgroundImage:  'url("/assets/img/pc.jpg")' }}
+        style={{ backgroundImage: 'url("/assets/img/pc.jpg")' }}
       />
-     <div className="fixed inset-0 bg-white/20 z-0 pointer-events-none" />
-       <nav className="sticky top-0 z-50 flex justify-between items-center px-4 sm:px-[8%] py-3 bg-[#1a2e26]/60 backdrop-blur-2xl border-b border-white/5">
-       <div className="text-emerald-400 font-extrabold tracking-widest text-xs">
+      <div className="fixed inset-0 bg-white/20 z-0 pointer-events-none" />
+      <nav className="sticky top-0 z-50 flex justify-between items-center px-4 sm:px-[8%] py-3 bg-[#1a2e26]/60 backdrop-blur-2xl border-b border-white/5">
+        <div className="text-emerald-400 font-extrabold tracking-widest text-xs">
           {vistaPreviaPlan
             ? 'VISTA PREVIA'
             : mostrarGestorPlan
@@ -1068,16 +1139,15 @@ const EditTasksPage: React.FC = () => {
         </div>
       </nav>
       <main className="page-glass-container relative z-10 max-w-350 mx-auto px-4 sm:px-[8%] py-6">
-
-      <div className="mb-6 flex justify-end">
-        <Button
-          onClick={handleCerrarSesion}
-          className="bg-emerald-500 hover:bg-emerald-600 text-emerald-950 font-bold rounded-xl h-10 px-4"
-        >
-          <LogOut className="w-4 h-4" />
-          <span className="ml-2">Cerrar sesión</span>
-        </Button>
-      </div>
+        <div className="mb-6 flex justify-end">
+          <Button
+            onClick={handleCerrarSesion}
+            className="bg-emerald-500 hover:bg-emerald-600 text-emerald-950 font-bold rounded-xl h-10 px-4"
+          >
+            <LogOut className="w-4 h-4" />
+            <span className="ml-2">Cerrar sesión</span>
+          </Button>
+        </div>
 
         <header className="mb-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-black mb-2 tracking-tight">
@@ -1115,8 +1185,8 @@ const EditTasksPage: React.FC = () => {
         ) : mostrarGestorPlan ? (
           renderPlanForm()
         ) : tipoContenido === 'lista_estudiantes' ? (
-          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
-            <div>
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-6">
+            <div className="min-w-0">
               <Card className="bg-black/20 border-white/5 backdrop-blur">
                 <CardContent className="p-5">
                   <h3 className="text-xs font-bold text-emerald-400 uppercase mb-4">
@@ -1157,7 +1227,7 @@ const EditTasksPage: React.FC = () => {
               </Card>
             </div>
 
-            <div>{renderListaEstudiantes()}</div>
+            <div className="min-w-0 w-full">{renderListaEstudiantes()}</div>
           </div>
         ) : tipoContenido === 'plan_evaluacion' ? (
           <div className={`grid grid-cols-1 ${isMobile ? '' : 'lg:grid-cols-[1fr_380px]'} gap-8`}>
@@ -1545,7 +1615,6 @@ const EditTasksPage: React.FC = () => {
 };
 
 // ============================================
-
 // FiltrosPublicacionMovil (con selección múltiple)
 // ============================================
 const FiltrosPublicacionMovil: React.FC<{
